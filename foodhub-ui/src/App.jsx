@@ -1,19 +1,24 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Home from "./Home.jsx";
+import ShinyText from "./ShinyText";
+
 import {
   Area, Bar, BarChart, CartesianGrid, Cell, ComposedChart, Line, Pie, PieChart, ResponsiveContainer,
   Scatter, ScatterChart, Tooltip, XAxis, YAxis, ZAxis,
 } from "recharts";
 import {
-  Activity, AlertTriangle, BarChart3, Bot, ChevronRight, Database, FileText, Info, Lightbulb, Loader2,
+  Activity, AlertTriangle, BarChart3, Bot, ChevronRight, Database, FileText, Home as HomeIcon, Info, Lightbulb, Loader2,
   Send, Sparkles, UtensilsCrossed,
 } from "lucide-react";
 
+
 const API_URL = "/api/ask";    // agents_api  -> http://127.0.0.1:8003/ask
-const DASH_URL = "/dash";      // dashboard_api  (/start /stop /status)  -> http://127.0.0.1:8002
+const DASH_URL = "/dash";          // dashboard_api  (/start /stop /status)  -> http://127.0.0.1:8002
 const DATA_URL = "/api";       // agents_api     (/orders, /ws SQLite)   -> http://127.0.0.1:8003
 const STATUS_POLL_MS = 2000;
 
-const PALETTE = ["#7c8cff", "#31e0c4", "#ff6fae", "#ffb454", "#5ec2ff", "#b58cff", "#9be564", "#ff8a65"];
+const PALETTE = ["#5A3418", "#B86B2D", "#D19A3E", "#4E6E52", "#8E4B32", "#7C644C", "#C27D56", "#3E5245"];
 
 const SUGGESTIONS = [
   "Which cuisines have the best ratings and fastest delivery?",
@@ -29,7 +34,7 @@ const fmt = (n, d = 0) =>
   n == null || Number.isNaN(n) ? "–" : Number(n).toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d });
 const isNum = (v) => typeof v === "number" && Number.isFinite(v);
 const short = (s, n = 16) => (String(s).length > n ? `${String(s).slice(0, n - 1)}…` : String(s));
-const AXIS = { fill: "#8b92b0", fontSize: 10 };
+const AXIS = { fill: "#6E533E", fontSize: 10 };
 
 function Tip({ active, payload, label }) {
   if (!active || !payload?.length) return null;
@@ -114,7 +119,7 @@ function ReportPanel({ state }) {
       <div className="plastic card error">
         <h3><AlertTriangle size={15} /> Request failed</h3>
         <div style={{ fontSize: 14 }}>{error}</div>
-        <div style={{ fontSize: 12, color: "#8b92b0", marginTop: 8 }}>
+        <div style={{ fontSize: 12, color: "var(--ink-dim)", marginTop: 8 }}>
           Check that the API is running
         </div>
       </div>
@@ -155,7 +160,7 @@ function ReportPanel({ state }) {
                 .map(([k, v]) => `${k}=${typeof v === "object" ? JSON.stringify(v) : v}`).join("  ");
               return (
                 <div key={i} className={`tl ${bad ? "bad" : ""}`}>
-                  <i /><span><b style={{ color: "#e9ecf8" }}>{step}</b> · {time} {extra && <>· {extra}</>}</span>
+                  <i /><span><b style={{ color: "var(--cocoa)" }}>{step}</b> · {time} {extra && <>· {extra}</>}</span>
                 </div>
               );
             })}
@@ -187,7 +192,7 @@ function FindingCard({ f }) {
   const MAX_BARS = 8;                                         // fixed-size chart: top N bars, full list in the data table
   const horizontal = chartData.length > 5;
   const bars = horizontal ? chartData.slice(0, MAX_BARS) : chartData;
-  const height = horizontal ? 220 : 170;
+  const height = horizontal ? 190 : 145;
 
   return (
     <div className="plastic card">
@@ -223,19 +228,19 @@ function FindingCard({ f }) {
             <ResponsiveContainer>
               {horizontal ? (
                 <BarChart data={bars} layout="vertical" margin={{ top: 4, right: 12, left: 0, bottom: 0 }}>
-                  <CartesianGrid stroke="rgba(255,255,255,.06)" horizontal={false} />
+                  <CartesianGrid stroke="rgba(90,52,24,.10)" horizontal={false} />
                   <XAxis type="number" tick={AXIS} />
-                  <YAxis type="category" dataKey="__label" width={104} interval={0} tick={{ ...AXIS, fill: "#c9cde6" }}
+                  <YAxis type="category" dataKey="__label" width={104} interval={0} tick={{ ...AXIS, fill: "#3D2818" }}
                     tickFormatter={(v) => short(v, 17)} />
-                  <Tooltip content={<Tip />} cursor={{ fill: "rgba(255,255,255,.05)" }} />
+                  <Tooltip content={<Tip />} cursor={{ fill: "rgba(90,52,24,.06)" }} />
                   <Bar dataKey={active} fill={color} radius={[0, 6, 6, 0]} />
                 </BarChart>
               ) : (
                 <BarChart data={bars} margin={{ top: 8, right: 8, left: -14, bottom: 0 }}>
-                  <CartesianGrid stroke="rgba(255,255,255,.06)" vertical={false} />
+                  <CartesianGrid stroke="rgba(90,52,24,.10)" vertical={false} />
                   <XAxis dataKey="__label" tick={AXIS} interval={0} tickFormatter={(v) => short(v, 11)} />
                   <YAxis tick={AXIS} />
-                  <Tooltip content={<Tip />} cursor={{ fill: "rgba(255,255,255,.05)" }} />
+                  <Tooltip content={<Tip />} cursor={{ fill: "rgba(90,52,24,.06)" }} />
                   <Bar dataKey={active} fill={color} radius={[6, 6, 0, 0]} />
                 </BarChart>
               )}
@@ -315,23 +320,27 @@ function useDashboard() {
     fetch(`${DATA_URL}/orders`)
       .then(async (r) => {
         if (!r.ok) {
-          let d = ""; try { d = (await r.json()).detail; } catch {}
+          let d = ""; try { d = (await r.json()).detail; } catch { }
           throw new Error(d || `agents_api returned ${r.status} (is it running on :8003?)`);
         }
         return r.json();
       })
       .then((d) => { setRows(d); setUpdated(new Date()); setDataErr(null); setLoaded(true); })
       .catch((e) => setDataErr(e.message));
-     readStatus().catch((e) => setErr(e.message));      // ONE status check on page load only
-  }, [readStatus]); 
+  }, []);
+
+  useEffect(() => {
+    // ONE initial status check on page load
+    readStatus().catch((e) => setErr(e.message));
+  }, []);
   useEffect(() => {
     if (!running) return;                              // toggle OFF -> no polling
-    const id = setInterval(() => readStatus().catch(() => {}), STATUS_POLL_MS);
+    const id = setInterval(() => readStatus().catch(() => { }), STATUS_POLL_MS);
     return () => clearInterval(id);
   }, [running, readStatus]);
 
   // websocket: server pushes rows whenever the SQLite data changes (auto-reconnect)
-    // websocket: open ONLY while the toggle is ON (running = true); closed otherwise
+  // websocket: open ONLY while the toggle is ON (running = true); closed otherwise
   useEffect(() => {
     if (!running) return;                            // toggle OFF -> no websocket at all
     let ws, timer, closed = false;
@@ -356,7 +365,7 @@ function useDashboard() {
         fetch(`${DATA_URL}/orders`)                  // one final refresh, then silence
           .then((r) => (r.ok ? r.json() : null))
           .then((d) => { if (d) { setRows(d); setUpdated(new Date()); } })
-          .catch(() => {});
+          .catch(() => { });
       }, 10000);
     };
   }, [running]);
@@ -373,9 +382,9 @@ function useDashboard() {
         if (res.status !== 409) break;
         await sleep(1000);
       }
-      
+
       if (!res.ok) {
-        let detail = ""; try { detail = (await res.json()).detail; } catch {}
+        let detail = ""; try { detail = (await res.json()).detail; } catch { }
         throw new Error(detail || (res.status === 404 ? "no /start or /stop on :8002 – wrong app or old process" : `${want ? "start" : "stop"} ${res.status}`));
       }
       for (let i = 0; i < 60; i++) {            // up to ~60 s
@@ -408,10 +417,10 @@ function PieCard({ title, data, donut = true }) {
   return (
     <div className="plastic chart">
       <h3>{title}</h3>
-      <div style={{ height: 120 }}>
+      <div className="chart-body" style={{ minHeight: 96 }}>
         <ResponsiveContainer>
           <PieChart>
-            <Pie data={data} dataKey="value" nameKey="name" innerRadius={donut ? 30 : 0} outerRadius={52} paddingAngle={2} stroke="none">
+            <Pie data={data} dataKey="value" nameKey="name" innerRadius={donut ? "46%" : 0} outerRadius="82%" paddingAngle={2} stroke="none">
               {data.map((d, i) => <Cell key={d.name} fill={PALETTE[i % PALETTE.length]} />)}
             </Pie>
             <Tooltip content={<Tip />} />
@@ -431,14 +440,14 @@ function BarCard({ title, data, dataKey, color, horizontal = false, span2 = fals
   return (
     <div className={`plastic chart ${span2 ? "span2" : ""}`}>
       <h3>{title}</h3>
-      <div style={{ height }}>
+      <div className="chart-body" style={{ minHeight: height }}>
         <ResponsiveContainer>
           <BarChart data={data} layout={horizontal ? "vertical" : "horizontal"} margin={{ top: 4, right: 10, left: horizontal ? 0 : -22, bottom: 0 }}>
-            <CartesianGrid stroke="rgba(255,255,255,.06)" vertical={horizontal} horizontal={!horizontal} />
+            <CartesianGrid stroke="rgba(90,52,24,.10)" vertical={horizontal} horizontal={!horizontal} />
             {horizontal ? (
               <>
                 <XAxis type="number" tick={AXIS} />
-                <YAxis type="category" dataKey="name" width={88} interval={0} tick={{ ...AXIS, fill: "#c9cde6" }} tickFormatter={(v) => short(v, 14)} />
+                <YAxis type="category" dataKey="name" width={88} interval={0} tick={{ ...AXIS, fill: "#3D2818" }} tickFormatter={(v) => short(v, 14)} />
               </>
             ) : (
               <>
@@ -446,7 +455,7 @@ function BarCard({ title, data, dataKey, color, horizontal = false, span2 = fals
                 <YAxis tick={AXIS} />
               </>
             )}
-            <Tooltip content={<Tip />} cursor={{ fill: "rgba(255,255,255,.05)" }} />
+            <Tooltip content={<Tip />} cursor={{ fill: "rgba(90,52,24,.06)" }} />
             <Bar dataKey={dataKey} fill={color} radius={horizontal ? [0, 5, 5, 0] : [5, 5, 0, 0]}>
               {colorful && data.map((d, i) => <Cell key={i} fill={PALETTE[i % PALETTE.length]} />)}
             </Bar>
@@ -459,16 +468,16 @@ function BarCard({ title, data, dataKey, color, horizontal = false, span2 = fals
 
 function TrendCard({ hist, running }) {
   return (
-    <div className="plastic chart span2">
+    <div className={`plastic chart span2 ${hist.length < 2 ? "trend-idle" : ""}`}>
       <h3>Live trend · orders &amp; avg delivery</h3>
       {hist.length < 2 ? (
         <div className="hint">{running ? "Waiting for the next live update…" : "Turn on live data to build the trend."}</div>
       ) : (
         <>
-          <div style={{ height: 140 }}>
+          <div className="chart-body" style={{ minHeight: 115 }}>
             <ResponsiveContainer>
               <ComposedChart data={hist} margin={{ top: 6, right: 4, left: -22, bottom: 0 }}>
-                <CartesianGrid stroke="rgba(255,255,255,.06)" vertical={false} />
+                <CartesianGrid stroke="rgba(90,52,24,.10)" vertical={false} />
                 <XAxis dataKey="t" tick={AXIS} minTickGap={28} />
                 <YAxis yAxisId="l" tick={AXIS} domain={["dataMin - 1", "dataMax + 1"]} allowDecimals={false} />
                 <YAxis yAxisId="r" orientation="right" tick={AXIS} domain={["dataMin - 0.2", "dataMax + 0.2"]} />
@@ -492,12 +501,12 @@ function ScatterCard({ title, data }) {
   return (
     <div className="plastic chart span2">
       <h3>{title}</h3>
-      <div style={{ height: 170 }}>
+      <div className="chart-body" style={{ minHeight: 135 }}>
         <ResponsiveContainer>
           <ScatterChart margin={{ top: 8, right: 14, left: -16, bottom: 14 }}>
-            <CartesianGrid stroke="rgba(255,255,255,.06)" />
+            <CartesianGrid stroke="rgba(90,52,24,.10)" />
             <XAxis type="number" dataKey="x" name="delivery" tick={AXIS} domain={[(v) => Math.floor(v - 1), (v) => Math.ceil(v + 1)]}
-              label={{ value: "avg delivery (min)", position: "insideBottom", offset: -8, fill: "#8b92b0", fontSize: 10 }} />
+              label={{ value: "avg delivery (min)", position: "insideBottom", offset: -8, fill: "#6E533E", fontSize: 10 }} />
             <YAxis type="number" dataKey="y" name="rating" tick={AXIS} domain={[(v) => +(v - 0.1).toFixed(1), (v) => +(v + 0.1).toFixed(1)]} />
             <ZAxis type="number" dataKey="z" range={[40, 240]} />
             <Tooltip content={<ScatterTip />} cursor={{ strokeDasharray: "3 3" }} />
@@ -539,73 +548,73 @@ function SummaryTable({ m }) {
 }
 
 function computeMetrics(rows) {
-    if (!rows.length) return null;
-    const has = (c) => c in rows[0];
-    const isRated = (r) => (has("rating_missing") ? r.rating_missing === 0 : isNum(r.rating));
-    const rated = rows.filter(isRated);
+  if (!rows.length) return null;
+  const has = (c) => c in rows[0];
+  const isRated = (r) => (has("rating_missing") ? r.rating_missing === 0 : isNum(r.rating));
+  const rated = rows.filter(isRated);
 
-    const byCuisine = [...group(rows, "cuisine_type")].map(([name, a]) => {
-      const ra = a.filter(isRated);
-      return {
-        name: String(name), orders: a.length, revenue: sum(a, "cost_of_the_order"),
-        delivery: +avg(a, "delivery_time").toFixed(1), rating: ra.length ? +avg(ra, "rating").toFixed(2) : 0,
-      };
-    }).sort((a, b) => b.orders - a.orders);
-
-    const cuisineBars = byCuisine.slice(0, 6).map((c) => ({ name: c.name, orders: c.orders }));
-    const rest = byCuisine.slice(6).reduce((s, c) => s + c.orders, 0);
-    if (rest) cuisineBars.push({ name: "Other", orders: rest });
-
-    const pieOf = (key) => (has(key)
-      ? [...group(rows, key)].map(([name, a]) => ({ name: String(name).replace(/_/g, " "), value: a.length })).sort((a, b) => b.value - a.value)
-      : []);
-
-    const restaurants = [...group(rows, "restaurant_name")].map(([name, a]) => ({ name: String(name), orders: a.length }))
-      .sort((a, b) => b.orders - a.orders).slice(0, 6);
-
-    const bands = has("price_band")
-      ? [...group(rows, "price_band")].map(([name, a]) => ({ name: String(name).replace(/_/g, " "), revenue: +sum(a, "cost_of_the_order").toFixed(0) }))
-          .sort((a, b) => b.revenue - a.revenue)
-      : [];
-
-    const dh = {};
-    rows.forEach((r) => { if (isNum(r.delivery_time)) { const b = Math.floor(r.delivery_time / 5) * 5; dh[b] = (dh[b] || 0) + 1; } });
-    const deliveryHist = Object.keys(dh).map(Number).sort((a, b) => a - b).map((b) => ({ name: `${b}-${b + 4}`, orders: dh[b] }));
-
-    const rc = {};
-    rated.forEach((r) => { if (isNum(r.rating)) { const k = Math.round(r.rating); rc[k] = (rc[k] || 0) + 1; } });
-    const ratingDist = Object.keys(rc).map(Number).sort((a, b) => a - b).map((k) => ({ name: `${k}★`, orders: rc[k] }));
-
-    const scatter = byCuisine.filter((c) => c.rating > 0 && c.orders >= 5).map((c) => ({ name: c.name, x: c.delivery, y: c.rating, z: c.orders }));
-
-    const weekend = rows.filter((r) => String(r.day_of_the_week).toLowerCase().includes("weekend")).length;
-    const breached = has("total_time_sla") ? rows.filter((r) => String(r.total_time_sla).toUpperCase() === "BREACHED").length : 0;
-
+  const byCuisine = [...group(rows, "cuisine_type")].map(([name, a]) => {
+    const ra = a.filter(isRated);
     return {
-      orders: rows.length,
-      revenue: sum(rows, "cost_of_the_order"),
-      hasCommission: has("commission"), commission: sum(rows, "commission"),
-      delivery: avg(rows, "delivery_time"), prep: avg(rows, "food_preparation_time"),
-      rating: avg(rated, "rating"), ratedCount: rated.length,
-      customers: new Set(rows.map((r) => r.customer_id)).size,
-      restaurants: new Set(rows.map((r) => r.restaurant_name)).size,
-      cuisines: byCuisine.length, topCuisine: byCuisine[0]?.name,
-      weekend, hasSla: has("total_time_sla"), breached,
-      cuisineBars, dayPie: pieOf("day_of_the_week"), slaPie: pieOf("total_time_sla"), segPie: pieOf("customer_segment"),
-      restaurantBars: restaurants, bands, deliveryHist, ratingDist, scatter,
+      name: String(name), orders: a.length, revenue: sum(a, "cost_of_the_order"),
+      delivery: +avg(a, "delivery_time").toFixed(1), rating: ra.length ? +avg(ra, "rating").toFixed(2) : 0,
     };
+  }).sort((a, b) => b.orders - a.orders);
+
+  const cuisineBars = byCuisine.slice(0, 6).map((c) => ({ name: c.name, orders: c.orders }));
+  const rest = byCuisine.slice(6).reduce((s, c) => s + c.orders, 0);
+  if (rest) cuisineBars.push({ name: "Other", orders: rest });
+
+  const pieOf = (key) => (has(key)
+    ? [...group(rows, key)].map(([name, a]) => ({ name: String(name).replace(/_/g, " "), value: a.length })).sort((a, b) => b.value - a.value)
+    : []);
+
+  const restaurants = [...group(rows, "restaurant_name")].map(([name, a]) => ({ name: String(name), orders: a.length }))
+    .sort((a, b) => b.orders - a.orders).slice(0, 6);
+
+  const bands = has("price_band")
+    ? [...group(rows, "price_band")].map(([name, a]) => ({ name: String(name).replace(/_/g, " "), revenue: +sum(a, "cost_of_the_order").toFixed(0) }))
+      .sort((a, b) => b.revenue - a.revenue)
+    : [];
+
+  const dh = {};
+  rows.forEach((r) => { if (isNum(r.delivery_time)) { const b = Math.floor(r.delivery_time / 5) * 5; dh[b] = (dh[b] || 0) + 1; } });
+  const deliveryHist = Object.keys(dh).map(Number).sort((a, b) => a - b).map((b) => ({ name: `${b}-${b + 4}`, orders: dh[b] }));
+
+  const rc = {};
+  rated.forEach((r) => { if (isNum(r.rating)) { const k = Math.round(r.rating); rc[k] = (rc[k] || 0) + 1; } });
+  const ratingDist = Object.keys(rc).map(Number).sort((a, b) => a - b).map((k) => ({ name: `${k}★`, orders: rc[k] }));
+
+  const scatter = byCuisine.filter((c) => c.rating > 0 && c.orders >= 5).map((c) => ({ name: c.name, x: c.delivery, y: c.rating, z: c.orders }));
+
+  const weekend = rows.filter((r) => String(r.day_of_the_week).toLowerCase().includes("weekend")).length;
+  const breached = has("total_time_sla") ? rows.filter((r) => String(r.total_time_sla).toUpperCase() === "BREACHED").length : 0;
+
+  return {
+    orders: rows.length,
+    revenue: sum(rows, "cost_of_the_order"),
+    hasCommission: has("commission"), commission: sum(rows, "commission"),
+    delivery: avg(rows, "delivery_time"), prep: avg(rows, "food_preparation_time"),
+    rating: avg(rated, "rating"), ratedCount: rated.length,
+    customers: new Set(rows.map((r) => r.customer_id)).size,
+    restaurants: new Set(rows.map((r) => r.restaurant_name)).size,
+    cuisines: byCuisine.length, topCuisine: byCuisine[0]?.name,
+    weekend, hasSla: has("total_time_sla"), breached,
+    cuisineBars, dayPie: pieOf("day_of_the_week"), slaPie: pieOf("total_time_sla"), segPie: pieOf("customer_segment"),
+    restaurantBars: restaurants, bands, deliveryHist, ratingDist, scatter,
+  };
 }
 
 /* compact 2x2 block shown in the middle column */
 function Distributions({ m }) {
   if (!m) return null;
   return (
-    <div>
+    <div className="dist-wrap">
       <div className="sec-title">Live distributions</div>
-      <div className="grid">
-        <BarCard title="Delivery time (min)" data={m.deliveryHist} dataKey="orders" color={PALETTE[1]} height={100} />
-        <BarCard title="Rating distribution" data={m.ratingDist} dataKey="orders" color={PALETTE[3]} height={100} />
-        {m.bands.length > 0 && <BarCard title="Revenue by price band ($)" data={m.bands} dataKey="revenue" color={PALETTE[2]} horizontal height={100} />}
+      <div className="grid dist-grid">
+        <BarCard title="Delivery time (min)" data={m.deliveryHist} dataKey="orders" color={PALETTE[1]} height={96} />
+        <BarCard title="Rating distribution" data={m.ratingDist} dataKey="orders" color={PALETTE[3]} height={96} />
+        {m.bands.length > 0 && <BarCard title="Revenue by price band ($)" data={m.bands} dataKey="revenue" color={PALETTE[2]} horizontal height={96} />}
         {m.segPie.length > 0 && <PieCard title="Customer segments" data={m.segPie} />}
       </div>
     </div>
@@ -629,7 +638,7 @@ function Dashboard({ dash, m }) {
       <div className="dash-head">
         <h2>Live Business Dashboard</h2>
         <div className="live-wrap">
-          <span className={`live-text ${running ? "on" : "off"}`}>
+          <span className={`live-text ${err ? "error" : running ? "on" : "off"}`}>
             {err ? `offline (${err})` : running ? `Live data running${updated ? ` · ${updated.toLocaleTimeString()}` : ""}` : "Live data stopped"}
           </span>
           <button
@@ -640,13 +649,11 @@ function Dashboard({ dash, m }) {
             aria-checked={running}
             aria-label="Toggle live data"
             title={running ? "Click to stop live data" : "Click to start live data"}
-          >
-            <i />
-          </button>
+          ><span className="sr-only">Toggle live data</span></button>
         </div>
       </div>
 
-      
+
       {!m ? (
         dataErr ? (
           <div className="plastic card error"><h3><AlertTriangle size={15} /> Can't load orders</h3><div style={{ fontSize: 14 }}>{dataErr}</div></div>
@@ -658,13 +665,11 @@ function Dashboard({ dash, m }) {
       ) : (
         <div className="scroll col" style={{ flex: 1 }}>
           <SummaryTable m={m} />
-          <div className="grid">
+          <div className="grid fill-grid">
             <TrendCard hist={hist} running={running} />
-            <BarCard title="Orders by cuisine" data={m.cuisineBars} dataKey="orders" color={PALETTE[0]} horizontal span2 height={150} colorful />
-            <PieCard title="Weekday vs weekend" data={m.dayPie} />
-            {m.slaPie.length > 0 && <PieCard title="Total-time SLA" data={m.slaPie} />}
+            <BarCard title="Orders by cuisine" data={m.cuisineBars} dataKey="orders" color={PALETTE[0]} horizontal span2 height={125} colorful />
             {m.scatter.length > 1 && <ScatterCard title="Cuisines · delivery vs rating" data={m.scatter} />}
-            <BarCard title="Top restaurants by orders" data={m.restaurantBars} dataKey="orders" color={PALETTE[4]} horizontal span2 height={150} />
+            <BarCard title="Top restaurants by orders" data={m.restaurantBars} dataKey="orders" color={PALETTE[4]} horizontal span2 height={125} />
           </div>
         </div>
       )}
@@ -672,12 +677,12 @@ function Dashboard({ dash, m }) {
   );
 }
 
-/* ------------------------------------------------------------------ app */
-export default function App() {
+/* ------------------------------------------------------------------ dashboard */
+export function DashboardPage() {
   const [q, setQ] = useState(DEFAULT_QUESTION);
   const [state, setState] = useState({ loading: false, error: null, data: null });
   const abortRef = useRef(null);
-  const dash = useDashboard();                                   // live rows shared by middle + right columns
+  const dash = useDashboard();
   const m = useMemo(() => computeMetrics(dash.rows), [dash.rows]);
 
   const submit = useCallback(async (question) => {
@@ -710,8 +715,23 @@ export default function App() {
       {/* 40% · question + written answer */}
       <section className="col" style={{ minHeight: 0 }}>
         <div className="brand">
-          <div className="brand-badge"><UtensilsCrossed size={22} color="#fff" /></div>
-          <div><h1>FoodHub Command Center</h1><p>Multi-agent analytics · ask in plain English</p></div>
+          <a className="brand-link" href="/" title="Go to home page">
+            <div className="brand-badge"><UtensilsCrossed size={22} color="#FBF4E2" /></div>
+            <div>
+              <h1>
+                <ShinyText
+                  text="FoodHub Command Center"
+                  color="#5A3418"
+                  shineColor="#D19A3E"
+                  speed={2}
+                  shineWidth={40}
+                  softness={0.8}
+                  trigger="loop"
+                />
+              </h1>
+              <p>Aryan Bakery · multi-agent order analytics</p>
+            </div>
+          </a>
         </div>
 
         <div className="plastic ask">
@@ -749,9 +769,24 @@ export default function App() {
       </section>
 
       {/* 30% · live dashboard */}
-      <section className="col" style={{ minHeight: 0 }}>
+      {/* <section className="col" style={{ minHeight: 0 }}>
+        <div className="scroll col" style={{ flex: 1 }}>
+          <Dashboard dash={dash} m={m} />
+        </div>
+      </section> */}
+      <section className="col">
         <Dashboard dash={dash} m={m} />
       </section>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/dashboard" element={<DashboardPage />} />
+      </Routes>
+    </BrowserRouter>
   );
 }

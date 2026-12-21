@@ -1959,7 +1959,7 @@ order_id,customer_id,restaurant_name,cuisine_type,cost_of_the_order,day_of_the_w
 1478504,101957,L'Express,French,17.45,Weekday,4,20,30
 1478505,383688,Blue Ribbon Fried Chicken,American,15.38,Weekend,Not given,32,30
 1478506,366327,The Odeon,American,11.30,Weekday,3,20,26
-1478507,177282,Blue Ribbon Sushi Bar & Grill,Japanese,11.55,Weekend,Not given,23,23
+1478507,177282,Blue Ribbon Sushi Bar & Grill,Japanese,11.55,Weekend,5,23,23
 1478508,114085,Blue Ribbon Sushi,Japanese,12.41,Weekend,4,34,16
 1478509,78887,Shake Shack,American,13.19,Weekend,5,24,21
 1478510,133202,Nobu Next Door,Japanese,23.07,Weekend,3,26,26
@@ -1987,7 +1987,7 @@ order_id,customer_id,restaurant_name,cuisine_type,cost_of_the_order,day_of_the_w
 1478532,181921,Westville Hudson,American,22.29,Weekend,5,23,30
 1478533,286386,The Meatball Shop,Italian,20.81,Weekend,5,22,24
 1478534,65009,Blue Ribbon Sushi,Japanese,30.25,Weekday,5,35,28
-1478535,297130,The Meatball Shop,Italian,19.35,Weekday,Not given,26,27
+1478535,297130,The Meatball Shop,Italian,19.35,Weekday,3,26,27
 1478536,47386,P.J. Clarke's,American,22.71,Weekend,5,21,26
 1478537,93437,Cho Dang Gol,Korean,13.26,Weekend,5,28,15
 1478538,378482,Blue Ribbon Fried Chicken,American,29.73,Weekend,5,25,28
@@ -2198,7 +2198,7 @@ order_id,customer_id,restaurant_name,cuisine_type,cost_of_the_order,day_of_the_w
 1478743,111125,Blue Ribbon Sushi,Japanese,12.63,Weekend,Not given,35,31
 1478744,378056,L'Express,French,13.16,Weekday,5,23,31
 1478745,70564,Empanada Mama (closed),Mexican,15.77,Weekend,4,23,28
-1478746,318665,Shake Shack,American,14.80,Weekday,Not given,22,24
+1478746,318665,Shake Shack,American,14.80,Weekday,5,22,24
 1478747,299894,Parm,Italian,15.50,Weekday,5,33,29
 1478748,207238,Osteria Morini,Italian,6.40,Weekend,4,20,23
 1478749,28628,Osteria Morini,Italian,12.70,Weekend,4,20,16
@@ -2219,7 +2219,7 @@ order_id,customer_id,restaurant_name,cuisine_type,cost_of_the_order,day_of_the_w
 1478764,32697,Blue Ribbon Fried Chicken,American,11.42,Weekend,4,20,15
 1478765,250494,Sushi of Gari 46,Japanese,11.15,Weekday,3,21,30
 1478766,81110,5 Napkin Burger,American,20.76,Weekend,Not given,21,16
-1478767,110091,Han Dynasty,Chinese,14.21,Weekend,Not given,22,21
+1478767,110091,Han Dynasty,Chinese,14.21,Weekend,4,22,21
 1478768,95164,Osteria Morini,Italian,12.66,Weekend,3,30,17
 1478769,123977,Bareburger,American,15.85,Weekend,3,31,20
 1478770,344268,Cafeteria,American,15.32,Weekend,Not given,29,20
@@ -2246,7 +2246,7 @@ order_id,customer_id,restaurant_name,cuisine_type,cost_of_the_order,day_of_the_w
 1478791,166399,Hummus Place,Middle Eastern,12.38,Weekend,Not given,25,24
 1478792,155555,J. G. Melon,American,8.15,Weekday,3,22,29
 1478793,318689,Empanada Mama (closed),Mexican,7.94,Weekend,Not given,21,31
-1478794,361846,The Meatball Shop,Italian,9.19,Weekend,Not given,31,18
+1478794,361846,The Meatball Shop,Italian,9.19,Weekend,5,31,18
 1478795,241719,Parm,Italian,14.57,Weekend,Not given,33,30
 1478796,258989,Balthazar Boulangerie,French,21.93,Weekend,5,35,26
 1478797,355970,TAO,Japanese,9.45,Weekend,Not given,35,26
@@ -2268,7 +2268,7 @@ order_id,customer_id,restaurant_name,cuisine_type,cost_of_the_order,day_of_the_w
 1478813,161760,RedFarm Broadway,Chinese,12.45,Weekend,Not given,27,27
 1478814,396481,Bareburger,American,20.12,Weekday,Not given,28,27
 1478815,92096,Blue Ribbon Fried Chicken,American,20.30,Weekend,5,27,18
-1478816,300003,Boqueria,Spanish,24.69,Weekend,Not given,32,23
+1478816,300003,Boqueria,Spanish,24.69,Weekend,4,32,23
 1478817,167828,Sushi of Gari,Japanese,11.73,Weekday,4,23,25
 1478818,241719,RedFarm Broadway,Chinese,33.58,Weekend,5,33,23
 1478819,304052,Blue Ribbon Sushi,Japanese,26.81,Weekend,5,33,27
@@ -2285,7 +2285,7 @@ order_id,customer_id,restaurant_name,cuisine_type,cost_of_the_order,day_of_the_w
 1478830,62540,Waverly Diner,American,11.48,Weekday,5,32,28
 1478831,178018,Sushi of Gari Tribeca,Japanese,27.57,Weekend,5,25,21
 1478832,32697,Otto Enoteca Pizzeria,Italian,14.02,Weekday,Not given,33,32
-1478833,293770,Nobu Next Door,Japanese,12.58,Weekend,Not given,22,28
+1478833,293770,Nobu Next Door,Japanese,12.58,Weekend,5,22,28
 1478834,103970,The Smile,American,17.34,Weekend,5,24,16
 1478835,361616,Shake Shack,American,18.57,Weekend,3,30,29
 1478836,323395,Blue Ribbon Fried Chicken,American,19.94,Weekend,4,34,16
@@ -2373,7 +2373,7 @@ order_id,customer_id,restaurant_name,cuisine_type,cost_of_the_order,day_of_the_w
 1478918,131645,Blue Ribbon Sushi,Japanese,6.87,Weekend,5,22,18
 1478919,114085,S'MAC,American,7.85,Weekend,5,21,15
 1478920,232542,RedFarm Broadway,Chinese,7.28,Weekend,4,32,20
-1478921,337525,Blue Ribbon Sushi,Japanese,25.77,Weekend,Not given,30,18
+1478921,337525,Blue Ribbon Sushi,Japanese,25.77,Weekend,5,30,18
 1478922,399520,RedFarm Hudson,Chinese,11.93,Weekend,5,26,30
 1478923,280350,Bistango,Italian,19.10,Weekend,5,22,26
 1478924,200672,RedFarm Broadway,Chinese,13.05,Weekend,5,29,27
@@ -2384,7 +2384,7 @@ order_id,customer_id,restaurant_name,cuisine_type,cost_of_the_order,day_of_the_w
 1478929,178223,Hangawi,Korean,13.06,Weekend,3,31,31
 1478930,151066,Blue Ribbon Fried Chicken,American,7.05,Weekday,4,33,28
 1478931,14132,Momoya,Japanese,30.00,Weekday,5,35,33
-1478932,103970,Shake Shack,American,8.12,Weekend,Not given,35,23
+1478932,103970,Shake Shack,American,8.12,Weekend,4,35,23
 1478933,286883,Shake Shack,American,25.46,Weekday,5,28,26
 1478934,94909,The Meatball Shop,Italian,23.58,Weekday,4,33,26
 1478935,67538,Sushi of Gari Tribeca,Japanese,12.13,Weekday,3,34,25
@@ -2500,7 +2500,7 @@ order_id,customer_id,restaurant_name,cuisine_type,cost_of_the_order,day_of_the_w
 1479045,325285,Momoya,Japanese,16.56,Weekend,5,32,26
 1479046,22395,Rubirosa,Italian,10.09,Weekend,3,28,20
 1479047,39275,Lucky's Famous Burgers,American,31.90,Weekday,5,30,23
-1479048,360844,RedFarm Broadway,Chinese,12.39,Weekend,Not given,27,29
+1479048,360844,RedFarm Broadway,Chinese,12.39,Weekend,4,27,29
 1479049,351749,ilili Restaurant,Middle Eastern,18.11,Weekend,Not given,35,21
 1479050,59105,Han Dynasty,Chinese,11.79,Weekend,5,27,18
 1479051,97370,Parm,Italian,9.42,Weekend,5,28,21
@@ -2582,7 +2582,7 @@ order_id,customer_id,restaurant_name,cuisine_type,cost_of_the_order,day_of_the_w
 1479127,54630,Delicatessen,American,5.52,Weekend,Not given,20,17
 1479128,99621,Shake Shack,American,24.62,Weekend,4,27,16
 1479129,257507,Blue Ribbon Sushi Izakaya,Japanese,9.50,Weekend,5,23,20
-1479130,303884,Sushi of Gari Tribeca,Japanese,10.37,Weekend,Not given,30,26
+1479130,303884,Sushi of Gari Tribeca,Japanese,10.37,Weekend,4,30,26
 1479131,97079,Shake Shack,American,11.38,Weekend,Not given,33,30
 1479132,375585,Tamarind TriBeCa,Indian,15.70,Weekday,4,33,30
 1479133,105837,Blue Ribbon Sushi Izakaya,Japanese,14.63,Weekend,4,32,24
@@ -2631,12 +2631,12 @@ order_id,customer_id,restaurant_name,cuisine_type,cost_of_the_order,day_of_the_w
 1479176,307389,Sushi of Gari,Japanese,14.85,Weekend,Not given,27,16
 1479177,167667,Shake Shack,American,12.17,Weekend,5,23,29
 1479178,314743,Sushi Samba,Japanese,30.34,Weekend,3,22,30
-1479179,35432,Byblos Restaurant,Middle Eastern,12.77,Weekend,Not given,21,31
+1479179,35432,Byblos Restaurant,Middle Eastern,12.77,Weekend,5,21,31
 1479180,216704,Donburi-ya,Japanese,22.08,Weekend,5,21,16
 1479181,294478,Blue Ribbon Fried Chicken,American,16.27,Weekend,4,23,30
 1479182,382305,RedFarm Hudson,Chinese,26.46,Weekend,5,35,17
 1479183,300549,RedFarm Hudson,Chinese,6.59,Weekend,3,20,17
-1479184,81658,Shake Shack,American,12.38,Weekend,Not given,30,20
+1479184,81658,Shake Shack,American,12.38,Weekend,5,30,20
 1479185,237592,The Meatball Shop,Italian,12.53,Weekend,Not given,30,20
 1479186,320793,Tamarind TriBeCa,Indian,15.16,Weekend,5,35,15
 1479187,83287,Tamarind TriBeCa,Indian,23.71,Weekend,5,32,24
@@ -2668,3 +2668,58 @@ order_id,customer_id,restaurant_name,cuisine_type,cost_of_the_order,day_of_the_w
 1479213,81826,Cafe Habana,Mexican,34.97,Weekday,Not given,33,24
 1479214,188963,Han Dynasty,Chinese,19.37,Weekend,4,22,23
 1479215,78939,P.J. Clarke's,American,7.49,Weekday,5,33,29
+1479216,258108,Shake Shack,American,14.15,Weekend,3,23,32
+1479217,276671,Momoya,Japanese,9.13,Weekend,Not given,29,23
+1479218,58675,TAO,Japanese,10.76,Weekday,4,21,31
+1479219,399170,Bhatti Indian Grill,Indian,31.65,Weekend,Not given,33,16
+1479220,132171,Blue Ribbon Sushi,Japanese,9.38,Weekday,4,35,25
+1479221,18591,Chipotle Mexican Grill $1.99 Delivery,Mexican,31.08,Weekday,Not given,20,28
+1479222,305686,Parm,Italian,11.16,Weekend,3,25,15
+1479223,44973,Vanessa's Dumplings,Chinese,31.55,Weekday,5,35,28
+1479224,54740,Shake Shack,American,15.61,Weekend,5,23,17
+1479225,143796,Shake Shack,American,26.83,Weekend,5,20,18
+1479226,124987,Shake Shack,American,21.97,Weekday,Not given,28,32
+1479227,115734,Hangawi,Korean,12.22,Weekend,5,22,22
+1479228,101285,Boqueria,Spanish,12.42,Weekend,5,30,23
+1479229,237616,RedFarm Hudson,Chinese,10.29,Weekend,Not given,23,32
+1479230,311169,Blue Ribbon Sushi,Japanese,25.19,Weekend,5,24,20
+1479231,379157,Vanessa's Dumplings,Chinese,10.58,Weekend,4,22,30
+1479232,103852,TAO,Japanese,16.69,Weekend,5,20,22
+1479233,233343,TAO,Japanese,12.62,Weekend,5,22,24
+1479234,62161,Go! Go! Curry!,Japanese,13.59,Weekend,Not given,29,29
+1479235,167738,Spice Thai,Thai,6.86,Weekday,5,21,30
+1479236,192700,Cafeteria,American,32.86,Weekday,Not given,21,31
+1479237,59314,Shake Shack,American,26.97,Weekday,3,31,28
+1479238,308360,Shake Shack,American,15.90,Weekend,Not given,34,24
+1479239,219181,P.J. Clarke's,American,22.12,Weekend,4,35,23
+1479240,151191,Lucky Strike,American,12.01,Weekday,Not given,35,25
+1479241,321298,Blue Ribbon Sushi Izakaya,Japanese,24.05,Weekday,5,26,27
+1479242,303884,Blue Ribbon Fried Chicken,American,31.69,Weekday,5,20,30
+1479243,164016,Chipotle Mexican Grill $1.99 Delivery,Mexican,9.78,Weekend,Not given,20,18
+1479244,184221,Parm,Italian,12.24,Weekend,5,35,20
+1479245,42781,P.J. Clarke's,American,26.89,Weekend,5,23,22
+1479246,100778,Shake Shack,American,14.85,Weekend,Not given,24,18
+1479247,209529,Jack's Wife Freda,Mediterranean,32.60,Weekday,5,20,30
+1479248,353676,Five Guys Burgers and Fries,American,23.69,Weekend,3,30,29
+1479249,265627,Blue Ribbon Sushi Bar & Grill,Japanese,7.80,Weekend,4,34,16
+1479250,210303,Hill Country Fried Chicken,Southern,11.03,Weekend,Not given,22,26
+1479251,113817,Lucky Strike,American,11.55,Weekend,4,23,20
+1479252,37982,ilili Restaurant,Middle Eastern,26.93,Weekend,5,23,31
+1479253,203862,Shake Shack,American,35.41,Weekday,4,23,27
+1479254,365237,Jack's Wife Freda,Mediterranean,35.41,Weekend,Not given,29,20
+1479255,214028,The Meatball Shop,Italian,13.63,Weekend,4,26,24
+1479256,402730,Blue Ribbon Fried Chicken,American,15.97,Weekday,Not given,21,27
+1479257,350524,Shake Shack,American,11.79,Weekend,5,30,29
+1479258,132906,The Meatball Shop,Italian,29.85,Weekday,4,34,24
+1479259,62626,Shake Shack,American,10.15,Weekend,Not given,20,15
+1479260,144888,Pylos,Mediterranean,34.02,Weekend,Not given,33,25
+1479261,306325,Byblos Restaurant,Middle Eastern,27.37,Weekend,5,33,22
+1479262,67875,Sarabeth's East,American,5.68,Weekend,Not given,30,19
+1479263,145389,The Meatball Shop,Italian,13.00,Weekend,5,21,25
+1479264,49922,Parm,Italian,23.63,Weekday,3,34,26
+1479265,99621,Otto Enoteca Pizzeria,Italian,7.47,Weekend,Not given,25,15
+1479266,133790,Blue Ribbon Sushi Izakaya,Japanese,6.12,Weekday,Not given,24,25
+1479267,67647,The Meatball Shop,Italian,18.57,Weekday,4,32,24
+1479268,298794,Han Dynasty,Chinese,12.45,Weekday,4,30,28
+1479269,366954,Blue Ribbon Brooklyn,American,22.24,Weekend,5,35,15
+1479270,322787,Five Guys Burgers and Fries,American,21.60,Weekend,Not given,31,28
