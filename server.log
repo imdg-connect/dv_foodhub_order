@@ -1,0 +1,4 @@
+INFO:     127.0.0.1:52744 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52744 - "GET /dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53597 - "GET /dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53597 - "GET /assets/index-BraEy-wW.js HTTP/1.1" 404 Not Found
